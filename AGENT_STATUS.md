@@ -32,6 +32,10 @@ Freigaben erteilt (22.11.2026); F-Droid-Veröffentlichung ausdrücklich **nicht*
 - **CI** `[S]`: `.gitlab-ci.yml` baut/lintet nur noch `fdroid` (kein Full-Artefakt).
 - **Aufräumen** `[M]`: 13 Diagnosedateien aus der Wurzel nach `diagnostics/archiv-2026-06-02/`
   verschoben; nichts gelöscht.
+- **README dreisprachig** `[V]`: `README.md` (Englisch, GitHub-Standard), `README.de.md`,
+  `README.ru.md` — je mit Sprachlinks, Screenshots, Varianten, Installation, Bedienung,
+  Datenschutz, Grenzen, Sprachenliste. F-Droid-Aussage korrigiert (bis 2.2/13 veröffentlicht).
+  GitHub-Beschreibung (About) auf Englisch aktualisiert.
 - **Release 2.5** `[V]`: `versionCode 16`, Commit `afa57e2e`, Tag `v2.5`,
   https://github.com/immerzu/LoloTrans/releases/tag/v2.5 mit `fdroid`- und `github`-Debug-APK.
 - **Builds** `[M]`: `assembleFullDebug`, `assembleFdroidDebug`, `assembleGithubDebug` erfolgreich;
@@ -64,7 +68,7 @@ Punkt 1 (Release-Signatur) der sinnvollste nächste Eingriff — beide brauchen 
 
 ## Belege
 
-- Commits `6a0fdaf3` (Fixes + Doku), `afa57e2e` (Version 2.5).
+- Commits `6a0fdaf3` (Fixes + Doku), `afa57e2e` (Version 2.5), `9855cf0d` (README dreisprachig).
 - Release-Assets: `LoloTrans-v2.5-fdroid-debug.apk`, `LoloTrans-v2.5-github-debug.apk`.
 - Lokale APKs: `Ausgabe/LoloTrans-v2.5-{full,fdroid,github}-debug-20261122.apk`.
 - Test-Logs: `%TEMP%\ingo_clip_*.log`, `%TEMP%\fix_toast.png`, `%TEMP%\ingo_clip_ok.png`.
