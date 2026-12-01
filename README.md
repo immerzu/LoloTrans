@@ -1,106 +1,110 @@
 # LoloTrans
 
-**App-ID:** de.lolo.lolotrans
+**English** · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-LoloTrans ist eine Android-Übersetzungs-App mit Floating-Bubble, automatischer Quellspracherkennung und On-Device-Übersetzung per ML Kit.
+Android translator with a floating bubble: copy or select text, tap the bubble, read the
+translation in a movable overlay.
 
-## Lizenz
+**App ID:** `de.lolo.lolotrans` · **Version:** 2.5 (16) · **Min Android:** 8.0 (API 26)
 
-Apache License 2.0
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="220" alt="Bubble and main screen">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="220" alt="Translation overlay">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="220" alt="Settings">
+</p>
 
-## Autor
+## Features
 
-immerzu (kesselflickerei@gmx.de)
+- Floating bubble above other apps — tap it to translate, drag it anywhere, drop it on the trash
+  to close it
+- Long-press the bubble to open the settings
+- Translates the text you copied, or the text currently selected
+- Automatic source-language detection
+- On-device translation with ML Kit (`full`) or translation through a LibreTranslate-compatible
+  server you configure yourself (`fdroid`), plus optional FreeTranslations (`github`)
+- Movable result overlay with copy and close
+- Five bubble sizes (XS, S, M, L, XL)
+- 18 target languages
+- Black-and-white design, no trackers, no ads
+- Bubble and overlay run as an accessibility overlay — no `SYSTEM_ALERT_WINDOW` permission
 
-## Releases
+## Build variants
 
-- GitHub: https://github.com/immerzu/LoloTrans/releases
+| Variant | Translation backend | Google libraries | Distribution |
+|---|---|---|---|
+| `full` | ML Kit on-device + Telegram | yes | **local only**, never published |
+| `fdroid` | LibreTranslate (own server URL) | no | F-Droid up to 2.2 (versionCode 13) |
+| `github` | LibreTranslate + FreeTranslations | no | GitHub releases |
 
-## Funktionen
+The `full` variant includes Telegram API credentials as build constants and must not be
+distributed.
 
-- Floating-Bubble für schnelle Übersetzung aus der Zwischenablage oder aus markiertem Text
-- Quellsprache automatisch erkennen (im `full`-Flavor über ML Kit, sonst über den gewählten Dienst)
-- Übersetzung wahlweise on-device (ML Kit, `full`) oder über einen eigenen LibreTranslate-Server
-- Übersetzung in einem frei verschiebbaren Overlay-Fenster
-- Bubble-Größen: XS / S / M / L / XL
-- Bubble verschieben und per Drag-to-Trash schließen
-- Übersetzung kopieren / erneut übersetzen
-- Über 17 Sprachen
-- Benachrichtigung optional, standardmäßig aus
-- Schwarz/Weiß-Design im LOLO-SOFT-Stil
+## Installation
 
-## Datenschutz
+1. Download an APK from [Releases](https://github.com/immerzu/LoloTrans/releases):
+   `LoloTrans-v2.5-fdroid-debug.apk` (LibreTranslate) or `LoloTrans-v2.5-github-debug.apk`
+   (LibreTranslate + FreeTranslations).
+2. Allow installation from unknown sources and install the APK.
+3. Enable **LoloTrans selected text** under *Settings → Accessibility*.
+4. Open the app and tap **Start bubble**.
 
-- **Keine heimliche Clipboard-Überwachung.** Die App liest die Zwischenablage nur, wenn du aktiv die Bubble antippst.
-- **`full`-Flavor (ML Kit):** Die Übersetzung läuft komplett auf dem Gerät. Internet wird nur benötigt,
-  um beim ersten Gebrauch eines Sprachpaares das ML-Kit-Sprachmodell herunterzuladen.
-- **`fdroid`- und `github`-Flavor:** Der Text wird an den Übersetzungsdienst gesendet, den du
-  eingestellt hast (LibreTranslate-URL bzw. FreeTranslations). Ohne konfigurierten Dienst wird nichts
-  übertragen, weil dann nicht übersetzt wird.
-- **Keine Tracker / Analytics / Werbung.** Die App enthält keinerlei Tracking-Bibliotheken.
-- **Bedienungshilfe statt Overlay-Berechtigung.** Bubble und Übersetzungsfenster laufen als Accessibility-Overlay; die Berechtigung SYSTEM_ALERT_WINDOW wird nicht mehr benötigt.
+The `full` variant (ML Kit, Telegram) is built locally only.
 
-## Hinweise
+**Requirements:** Android 8.0 or newer, `arm64-v8a` or `armeabi-v7a`.
 
-- Beim ersten Übersetzen eines Sprachpaares lädt ML Kit das benötigte Sprachmodell herunter. Danach laufen Übersetzungen schneller und vollständig lokal.
-- Die App benötigt einen aktiven Bedienungshilfe-Dienst (Accessibility Service), um Bubble und Übersetzungsfenster über anderen Apps anzuzeigen. Ohne ihn bleiben beide unsichtbar.
-- Die App verwendet **Google ML Kit** als Übersetzungs-Engine. ML Kit ist ein proprietäres Google-SDK.
-- **Offizielles F-Droid** ist wegen Google ML Kit aktuell nicht geeignet. **IzzyOnDroid** ist die realistischere Alternative, da dort GitHub-Release-APKs genutzt werden.
+## Usage
 
-## Build-Varianten
+1. Copy text in any app — or select it without copying.
+2. Tap the bubble.
+3. The translation appears in the overlay. Long-press the bubble for settings.
 
-Das Projekt bietet drei Build-Flavors:
+The order is: selected text → clipboard → screen scan (last resort).
 
-### full (Standard)
-- Enthält Google ML Kit für On-Device-Übersetzung
-- Übersetzung läuft komplett lokal nach Modell-Download
-- Telegram ist nur im full-Flavor verfügbar. Für Telegram müssen echte Werte lokal in `local.properties` gesetzt werden; `local.properties` darf nicht committed werden. Ohne diese Werte baut der full-Flavor, Telegram meldet zur Laufzeit aber fehlende Zugangsdaten. Siehe `local.properties.example`.
-- APK ca. 77 MB (ML Kit Native-Libraries)
+## Privacy
 
-```bash
-./gradlew assembleFullDebug
-```
+- **No background clipboard monitoring.** The clipboard is read only after you tap the bubble.
+- **`full`:** translation runs on the device. Internet is used only to download the ML Kit language
+  model for a new language pair.
+- **`fdroid` / `github`:** the text is sent to the translation service you configured. Without a
+  configured service nothing is sent, because nothing is translated.
+- **No trackers, analytics or ads.**
+- **Accessibility service instead of overlay permission.** No `SYSTEM_ALERT_WINDOW`.
 
-### fdroid (F-Droid)
-- Enthält KEIN Google ML Kit und KEINE Google Play Services
-- Enthält wie der github-Flavor Telegram/TDLib nicht als nutzbaren Provider
-- Nutzt einen LibreTranslate-kompatiblen Server für Übersetzungen
-- Nutzer muss Server-URL in den Einstellungen konfigurieren
-- Text wird zur Übersetzung an den konfigurierten Server gesendet
-- APK ca. 11 MB
+## Known limitations
 
-```bash
-./gradlew assembleFdroidDebug
-```
+- **Selection without copying** is not delivered by WebViews (e.g. RSS readers). Copy the text
+  instead; that path is reliable.
+- **Screen scan:** ML Kit reads Latin script only, and a strongly blue image area (sky, photo) can be
+  mistaken for a selection. Matches shorter than 3 characters are discarded.
+- Bubble and overlay need an active accessibility service; without it both stay invisible.
+- Google ML Kit is a proprietary Google SDK, which is why the official F-Droid uses the `fdroid`
+  variant.
 
-### github
-- Enthält KEIN Google ML Kit und KEINE Google Play Services
-- Enthält wie der fdroid-Flavor Telegram/TDLib nicht als nutzbaren Provider
-- Nutzt LibreTranslate und den FreeTranslations-Provider
+## Languages
 
-```bash
-./gradlew assembleGithubDebug
-```
-
-### Telegram lokal konfigurieren
-
-Telegram-Zugangsdaten werden nicht im Repository gespeichert. Kopiere `local.properties.example` nach `local.properties` und trage dort deine eigenen Werte ein:
-
-```properties
-TELEGRAM_API_ID=0
-TELEGRAM_API_HASH=
-```
-
-Die Platzhalterwerte sind nicht nutzbar. Echte Werte gehören nur in die lokale `local.properties`.
+Target languages: English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Russian,
+Japanese, Korean, Chinese, Arabic, Turkish, Hindi, Thai, Vietnamese, Swedish.
+Source language can be detected automatically.
 
 ## Build
 
 ```bash
-./gradlew assembleFullDebug    # Full-Build mit ML Kit
-./gradlew assembleFdroidDebug  # F-Droid-Build ohne ML Kit
+./gradlew assembleFullDebug    # ML Kit + Telegram (local only)
+./gradlew assembleFdroidDebug  # no Google libraries, LibreTranslate
+./gradlew assembleGithubDebug  # no Google libraries, LibreTranslate + FreeTranslations
 ```
 
-## Quellcode
+Requires JDK 17 and the Android SDK. Telegram credentials belong in `local.properties`
+(see `local.properties.example`) and are never committed.
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE).
+
+## Author and source
+
+immerzu (kesselflickerei@gmx.de)
 
 - GitHub: https://github.com/immerzu/LoloTrans
-- GitLab: https://gitlab.com/immerzu46/LoloTrans
+- Releases: https://github.com/immerzu/LoloTrans/releases
+- GitLab mirror: https://gitlab.com/immerzu46/LoloTrans
